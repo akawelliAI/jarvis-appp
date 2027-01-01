@@ -14,12 +14,11 @@ jobs:
           python-version: '3.11'
       - name: Generate Project
         run: python generate_jarvis.py
-      - name: Fix Gradle Plugin Version
+      - name: Fix Gradle & AGP Version
         working-directory: ./jarvis_ai
         run: |
-          sed -i 's/8\.3\.2/8.6.0/g' android/settings.gradle android/settings.gradle.kts android/build.gradle android/build.gradle.kts 2>/dev/null || true
-          sed -i 's/gradle-8\.4-all\.zip/gradle-8.7-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
-          sed -i 's/gradle-8\.5-all\.zip/gradle-8.7-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
+          sed -i 's/8\.3\.2/8.7.3/g' android/settings.gradle android/settings.gradle.kts android/build.gradle android/build.gradle.kts 2>/dev/null || true
+          sed -i -E 's/gradle-[0-9]+\.[0-9]+(\.[0-9]+)?-all\.zip/gradle-8.11.1-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
